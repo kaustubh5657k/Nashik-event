@@ -16,7 +16,8 @@ STATIC_ROOT = BUILD_ROOT / "assets" if (BUILD_ROOT / "assets").is_dir() else FRO
 DEFAULT_STUDENT_EMAIL = os.getenv("DEFAULT_STUDENT_EMAIL", "student1@campus.edu")
 
 app = FastAPI(title="CampusConnect", version="1.0.0")
-app.mount("/assets", StaticFiles(directory=STATIC_ROOT), name="assets")
+if STATIC_ROOT.is_dir():
+    app.mount("/assets", StaticFiles(directory=STATIC_ROOT), name="assets")
 
 DEMO_EVENTS: list[dict[str, Any]] = [
     {
